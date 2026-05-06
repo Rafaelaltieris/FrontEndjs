@@ -1,0 +1,172 @@
+/* RESET GERAL: Remove margens e preenchimentos padrão e define box-sizing para facilitar o layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* VARIÁVEIS GLOBAIS: Define cores, fontes e degradê para reutilização no projeto */
+:root {
+    --cor-primaria: #F55B64;
+    --cor-secundaria: #C2373F;
+    --neutro: #F9F9F9;
+    --preto: #131730;
+    --fonte-titulo: "Krona One", sans-serif;
+    --fonte-texto: 'Numans', sans-serif;
+    --degrade-azul: linear-gradient(180deg, #000000 0%, #26327F 100%);
+}
+
+/* ESTILIZAÇÃO DO BODY: Define o fundo degradê, evita repetição e centraliza o conteúdo */
+body {
+    background: var(--degrade-azul);
+    background-repeat: no-repeat;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ESTILIZAÇÃO DO CONTEÚDO PRINCIPAL: Define um fundo claro, espaçamentos e centraliza os elementos */
+main {
+    background-color: var(--neutro);
+    margin-top: 64px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 440px;
+    padding: 56px;
+
+    align-items: center;
+    border-radius: 16px;
+}
+
+/* ESTILIZAÇÃO DO TÍTULO */
+h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-primaria);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 32px;
+}
+
+/* LINHA DIVISÓRIA: Define uma linha pontilhada estilizada */
+hr {
+    border: none;
+    border-bottom: 3px dotted var(--cor-primaria);
+    margin-bottom: 24px;
+}
+
+/* PARÁGRAFOS: Define fonte e alinhamento padrão */
+p {
+    font-family: var(--fonte-texto);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: left;
+}
+
+/* CAMPO DE INPUT: Define bordas arredondadas, espaçamentos e fonte */
+.input-item {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 24px;
+    border: 1px solid var(--preto);
+    width: 307px;
+
+    font-family: var(--fonte-texto);
+}
+
+/* PLACEHOLDER DO INPUT: Personaliza o texto dentro do campo de entrada */
+.input-item::placeholder {
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    line-height: 19px;
+}
+
+/* BOTÃO DE ADIÇÃO: Define cores, tamanho, espaçamentos e remove a borda */
+.button-item {
+    padding: 12px 16px;
+    border-radius: 24px;
+    background-color: var(--cor-primaria);
+    color: var(--neutro);
+    font-family: var(--fonte-texto);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 24px;
+    border: none;
+}
+
+/* FORMULÁRIO: Organiza os elementos de entrada e botão de forma alinhada */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* CONTAINER DOS ITENS DA LISTA: Alinha os elementos na mesma linha */
+.lista-item-container {
+    display: flex;
+    gap: 8px;
+}
+
+/* REMOVE O ESTILO PADRÃO DOS ITENS DA LISTA */
+ul {
+    list-style-type: none;
+}
+
+/* OCULTA O INPUT PADRÃO DO CHECKBOX */
+.input-checkbox {
+    display: none;
+}
+
+/* ESTILIZAÇÃO DO CHECKBOX PERSONALIZADO */
+.checkbox-customizado {
+    width: 20px;
+    height: 20px;
+    background-color: var(--neutro);
+    border: 1px solid var(--preto);
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* ESTILO DO CHECKBOX QUANDO MARCADO */
+.checked {
+    background-color: var(--preto);
+    position: relative;
+}
+
+/* CRIA O MARCADOR DE CHECK NO CHECKBOX QUANDO SELECIONADO */
+.checkbox-customizado.checked::after {
+    content: "";
+    position: absolute;
+    left: 30%;
+    top: -10%;
+    width: 5px;
+    height: 14px;
+
+    border-top: 2px solid var(--neutro);
+    border-left: 2px solid var(--neutro);
+
+    transform: rotate(-140deg);
+}
+
+/* ESTILIZAÇÃO DA DATA/HORA */
+.texto-data {
+    font-size: 12px;
+    line-height: 20px;
+}
+
+/* BOTÃO DA LISTA DE ITENS (SEM ESTILO PADRÃO) */
+.item-lista-button {
+    border: none;
+    background-color: transparent;
+}
+
+/* CONTAINER DA LISTA: Ajusta a largura para ocupar 100% */
+.container-lista {
+    width: 100%;
+}

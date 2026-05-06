@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag and Drop</title>
+    <style>
+        #dragme {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            color: white;
+            text-align: center;
+            line-height: 100px;
+            cursor: grab;
+        }
+        #dropzone {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed black;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="dragme" draggable="true">Arraste-me</div>
+    <div id="dropzone">Solte aqui</div>
+    
+    <script>
+        // Obtém os elementos HTML que serão usados para o arrastar e soltar
+        const dragItem = document.getElementById("dragme"); // Elemento que será arrastado
+        const dropZone = document.getElementById("dropzone"); // Área onde o item será solto
+        
+        // Evento disparado quando o usuário começa a arrastar o elemento
+        dragItem.addEventListener("dragstart", (event) => {
+            // Define os dados que serão transferidos durante o arraste.
+            // Neste caso, armazena o ID do elemento que está sendo arrastado.
+            event.dataTransfer.setData("text", event.target.id);
+        });
+    
+        // Evento disparado quando o item arrastado passa sobre a área de destino
+        dropZone.addEventListener("dragover", (event) => {
+            event.preventDefault(); // Necessário para permitir o drop
+        });
+    
+        // Evento disparado quando o item é solto na área de destino
+        dropZone.addEventListener("drop", (event) => {
+            event.preventDefault(); // Impede o comportamento padrão do navegador
+    
+            // Obtém o ID do elemento que foi armazenado durante o "dragstart"
+            const data = event.dataTransfer.getData("text");
+    
+            // Obtém a referência ao elemento arrastado pelo ID
+            const draggedElement = document.getElementById(data);
+    
+            // Adiciona o elemento arrastado dentro da zona de drop
+            dropZone.appendChild(draggedElement);
+        });
+    </script>
+</body>
+</html>

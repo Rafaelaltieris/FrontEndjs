@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esportes Populares</title>
+</head>
+<body>
+
+    <h1 id="titulo">Esportes</h1>
+    <ul>
+        <li class="esporte">Futebol</li>
+        <li class="esporte">Basquete</li>
+        <li class="esporte">Vôlei</li>
+        <li class="esporte">Tênis</li>
+    </ul>
+
+    <script>
+        // Selecionar e exibir o título no console
+        let titulo = document.getElementById("titulo");
+        console.log("Título da página:", titulo.textContent);
+
+        // Selecionar todos os itens da lista e exibir no console
+        let esportes = document.querySelectorAll(".esporte");
+        esportes.forEach((esporte, index) => {
+            console.log(`Esporte ${index + 1}:`, esporte.textContent);
+        });
+    </script>
+
+</body>
+</html>

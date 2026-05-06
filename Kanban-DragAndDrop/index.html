@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Drag and Drop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        .kanban {
+            display: flex;
+            gap: 20px;
+        }
+        .column {
+            width: 200px;
+            min-height: 300px;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+            text-align: center;
+        }
+        .task {
+            background: white;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: grab;
+            border: 1px solid #aaa;
+        }
+    </style>
+</head>
+<body>
+    <!-- HTML, CSS E JS -->
+    <div class="controls">
+        <input type="text" id="taskInput" placeholder="Nova Tarefa">
+        <button onclick="addTask()">Adicionar</button>
+    </div>
+
+    <div class="kanban">
+        <div class="column" id="todo">
+            <h3>A Fazer</h3>
+        </div>
+        <div class="column" id="doing">
+            <h3>Em Progresso</h3>
+        </div>
+        <div class="column" id="done">
+            <h3>Concluído</h3>
+        </div>
+    </div>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const taskText = input.value.trim();
+
+            if (taskText === "") return; // Evita adicionar tarefas vazias
+
+            const newTask = document.createElement("div");
+            newTask.classList.add("task");
+            newTask.draggable = true;
+            newTask.textContent = taskText;
+
+            // Garante que cada tarefa tenha um ID único
+            newTask.id = "task-" + Date.now();
+
+            // Adiciona eventos de drag à nova tarefa
+            newTask.addEventListener("dragstart", (event) => {
+                event.dataTransfer.setData("text", event.target.id);
+            });
+
+            document.getElementById("todo").appendChild(newTask);
+            input.value = ""; // Limpa o campo de entrada
+        }
+
+        document.querySelectorAll(".column").forEach(column => {
+            column.addEventListener("dragover", (event) => {
+                event.preventDefault();
+            });
+
+            column.addEventListener("drop", (event) => {
+                event.preventDefault();
+                const taskId = event.dataTransfer.getData("text");
+                const task = document.getElementById(taskId);
+                column.appendChild(task);
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutas Favoritas</title>
+</head>
+<body>
+    <h1 id="titulo">Minhas Frutas Favoritas</h1>
+    <ul>
+        <li class="fruta">Maçã</li>
+        <li class="fruta">Banana</li>
+        <li class="fruta">Laranja</li>
+        <li class="fruta">Morango</li>
+    </ul>
+
+    <script>
+        // Seleciona todos os elementos com a classe "fruta"
+        let frutas = document.querySelectorAll(".fruta");
+
+        // Percorre a lista de frutas e exibe cada uma no console
+        frutas.forEach((fruta, index) => {
+            console.log(`Fruta ${index + 1}:`, fruta.textContent);
+        });
+    </script>
+</body>
+</html>

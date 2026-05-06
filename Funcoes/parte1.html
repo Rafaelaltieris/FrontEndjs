@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parte 1 - Html e Js</title>
+</head>
+<body>
+    <!-- Faça uma função que receba dois números e exiba no console a soma deles -->
+     <input type="text" id="num1" placeholder="Digite o primeiro número">
+     <input type="text" id="num2" placeholder="Digite o segundo número"> 
+     <button onclick="Somar()">Somar</button>
+
+    <p id="resultado"></p>
+</body>
+
+<script>
+    function Somar() {
+        var num1 = parseFloat(document.getElementById("num1").value);
+        var num2 = parseFloat(document.getElementById("num2").value);
+        var resultado = num1 + num2;
+        document.getElementById("resultado").innerText = "Resultado: " + resultado;
+    }
+</script>
+</html>

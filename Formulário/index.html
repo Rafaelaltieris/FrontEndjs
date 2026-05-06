@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição - Curso Técnico</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="celv.png" type="image/x-icon">
+</head>
+
+<body>
+    <header>
+        <!-- <img src="celv.png" alt="Logo CELV"> -->
+        <h1>Inscrição para Curso Técnico</h1>
+    </header>
+
+    <main>
+        <h2>Preencha os dados para a inscrição:</h2>
+        <form action="confirmacao.html" method="POST">
+            <div class="form-group">
+                <label for="nome-completo">Nome Completo:</label>
+                <input type="text" id="nome-completo" name="nome-completo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rg">RG:</label>
+                <input type="text" id="rg" name="rg" required>
+            </div>
+
+            <div class="form-group">
+                <label for="orgao-expedidor">Órgão Expedidor:</label>
+                <input type="text" id="orgao-expedidor" name="orgao-expedidor" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cpf">CPF:</label>
+                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="data-nascimento">Data de Nascimento:</label>
+                <input type="date" id="data-nascimento" name="data-nascimento" required>
+            </div>
+
+            <div class="form-group">
+                <label for="endereco">Endereço:</label>
+                <input type="text" id="endereco" name="endereco" placeholder="Rua, nº, Bairro, Município, UF" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone-fixo">Telefone Fixo:</label>
+                <input type="tel" id="telefone-fixo" name="telefone-fixo" placeholder="(XX) XXXX-XXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label for="celular-a">Celular A:</label>
+                <input type="tel" id="celular-a" name="celular-a" placeholder="(XX) XXXXX-XXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label for="celular-b">Celular B (opcional):</label>
+                <input type="tel" id="celular-b" name="celular-b" placeholder="(XX) XXXXX-XXXX">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <fieldset>
+                <legend>Curso Pretendido:</legend>
+                <div class="form-group">
+                    <input type="radio" id="curso1" name="curso" value="Técnico em Desenvolvimento de Sistemas" required>
+                    <label for="curso1">Técnico em Desenvolvimento de Sistemas (Integrado ao Ensino Médio)</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="radio" id="curso2" name="curso" value="Formação de Docentes" required>
+                    <label for="curso2">Formação de Docentes (Integrado ao Ensino Médio)</label>
+                </div>
+            </fieldset>
+
+            <button type="submit">Enviar Inscrição</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Curso Técnico - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        // Função para aplicar máscara aos campos
+        function aplicarMascara(campo, mascara) {
+            campo.addEventListener('input', function (e) {
+                let valor = e.target.value.replace(/\D/g, ''); // Remove tudo que não é número
+                let valorFormatado = '';
+                let indiceMascara = 0;
+
+                // Aplica a máscara
+                for (let i = 0; i < mascara.length; i++) {
+                    if (mascara[i] === '#') {
+                        valorFormatado += valor[indiceMascara] || '';
+                        indiceMascara++;
+                    } else {
+                        valorFormatado += mascara[i];
+                    }
+                }
+
+                // Atualiza o valor do campo
+                e.target.value = valorFormatado;
+            });
+
+            // Impede a digitação de caracteres não numéricos
+            campo.addEventListener('keydown', function (e) {
+                if (!/[0-9]|Backspace|Delete|ArrowLeft|ArrowRight/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        // Aplicar máscaras aos campos
+        aplicarMascara(document.getElementById('cpf'), '###.###.###-##');
+        aplicarMascara(document.getElementById('telefone-fixo'), '(##) ####-####');
+        aplicarMascara(document.getElementById('celular-a'), '(##) #####-####');
+        aplicarMascara(document.getElementById('celular-b'), '(##) #####-####');
+    </script>
+</body>
+
+</html>

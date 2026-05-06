@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Jogo da Memória</title>
+    
+</head>
+<body>
+    <h1>Jogo da Memória</h1>
+    <div id="tabuleiro"></div>
+    <button id="reiniciar">Reiniciar Jogo</button>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabuleiro = document.getElementById("tabuleiro");
+            const botaoReiniciar = document.getElementById("reiniciar");
+            const simbolos = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+            let cartas = [...simbolos, ...simbolos];
+            let cartasSelecionadas = [];
+            let cartasAbertas = [];
+            
+            function embaralharCartas() {
+                cartas.sort(() => Math.random() - 0.5);
+            }
+            
+            function criarTabuleiro() {
+                tabuleiro.innerHTML = "";
+                embaralharCartas();
+                cartas.forEach((simbolo, index) => {
+                    const carta = document.createElement("div");
+                    carta.classList.add("carta");
+                    carta.dataset.simbolo = simbolo;
+                    carta.dataset.index = index;
+                    carta.addEventListener("click", virarCarta);
+                    tabuleiro.appendChild(carta);
+                });
+            }
+            
+            function virarCarta(evento) {
+                const carta = evento.target;
+                if (cartasSelecionadas.length < 2 && !cartasAbertas.includes(carta)) {
+                    carta.textContent = carta.dataset.simbolo;
+                    cartasSelecionadas.push(carta);
+                    
+                    if (cartasSelecionadas.length === 2) {
+                        setTimeout(verificarPar, 500);
+                    }
+                }
+            }
+            
+            function verificarPar() {
+                const [carta1, carta2] = cartasSelecionadas;
+                if (carta1.dataset.simbolo === carta2.dataset.simbolo) {
+                    cartasAbertas.push(carta1, carta2);
+                } else {
+                    carta1.textContent = "";
+                    carta2.textContent = "";
+                }
+                cartasSelecionadas = [];
+            }
+            
+            botaoReiniciar.addEventListener("click", () => {
+                cartasAbertas = [];
+                cartasSelecionadas = [];
+                criarTabuleiro();
+            });
+            
+            criarTabuleiro();
+        });
+    </script>
+</body>
+</html>

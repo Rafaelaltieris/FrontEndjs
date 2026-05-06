@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventos em JS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body onload="alert('Página carregada!')">
+    <!-- Primeiro -->
+    <h1>On Mouse Over</h1>
+    <button id="btnHover">Passe o mouse aqui</button>
+
+    <!-- Segundo -->
+    <h2>On Change</h2>
+    <select id="selectOption">
+      <option value="">Selecione</option>
+      <option value="1">Opção 1</option>
+      <option value="2">Opção 2</option>
+    </select>
+
+    <!-- Terceiro -->
+    <h2>On Key Down and On Key Up</h2>
+    <input type="text" id="inputKey" placeholder="Pressione qualquer tecla" />
+
+    <!-- Quarto -->
+    <h2>On Submit</h2>
+    <form id="formTest">
+      <input type="text" required placeholder="Digite algo" />
+      <button type="submit">Enviar</button>
+    </form>
+
+    <!-- Quinto -->
+    <h2>On Scroll</h2>
+    <div style="height: 2000px">Role a página para ver o evento no console</div>
+    <script src="eventos.js"></script>
+
+    <!-- Sexto -->
+    <!-- PopUp -->
+    <div id="overlay"></div>
+
+    <div id="popup">
+      <button class="close-btn" onclick="fechar()">×</button>
+      <div class="popup-header">
+        <h2>Assine a Newsletter</h2>
+      </div>
+      <div class="popup-content">
+        <p>Fique por dentro das novidades, dicas e conteúdos incríveis!</p>
+        <input type="email" id="email" placeholder="Digite seu e-mail" />
+        <br />
+        <button onclick="enviar()">Quero Receber</button>
+      </div>
+    </div>
+  </body>
+</html>

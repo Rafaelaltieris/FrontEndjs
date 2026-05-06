@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo de Função</title>
+</head>
+<body>
+
+    <h1>Exemplo de Função Interativa</h1>
+    <button onclick="mudarTexto()">Clique aqui</button>
+    <button onclick="mudarFundo()">Clique aqui</button>
+
+    <p id="mensagem">Texto inicial.</p>
+
+    <script>
+        function mudarTexto() {
+            document.getElementById("mensagem").innerText = "Texto alterado com sucesso!";
+        }
+
+        function mudarFundo() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+    </script>
+
+</body>
+</html>

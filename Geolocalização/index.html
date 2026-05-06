@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocalização</title>
+</head>
+<body>
+    <button id="getLocation">Obter Localização</button>
+    <p id="location"></p>
+    
+    <script>
+        const locationBtn = document.getElementById("getLocation");
+        const locationText = document.getElementById("location");
+        
+        locationBtn.addEventListener("click", () => {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        const { latitude, longitude } = position.coords;
+                        locationText.textContent = `Latitude: ${latitude}, Longitude: ${longitude}`;
+                    },
+                    error => {
+                        locationText.textContent = "Erro ao obter localização: " + error.message;
+                    }
+                );
+            } else {
+                locationText.textContent = "Geolocalização não é suportada pelo seu navegador.";
+            }
+        });
+    </script>
+</body>
+</html>

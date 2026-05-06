@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+
+    <h1>Lista de Tarefas</h1>
+    <ul id="lista-tarefas">
+        <li id="tarefa1">Tarefa 1</li>
+        <li id="tarefa2">Tarefa 2</li>
+        <li id="tarefa3">Tarefa 3</li>
+        <li id="tarefa4">Tarefa 4</li>
+    </ul>
+
+    <script>
+        // Seleciona o elemento a ser removido
+        let tarefaRemovida = document.getElementById("tarefa3");
+
+        // Exibe no console antes de remover
+        console.log("Removendo:", tarefaRemovida.textContent);
+
+        // Remove o elemento
+        tarefaRemovida.remove();
+    </script>
+
+</body>
+</html>

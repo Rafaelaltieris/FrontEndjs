@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esportes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo">Esportes</h1>
+    <ul id="lista-esportes">
+        <li>Futebol</li>
+        <li>Basquete</li>
+        <li>Vôlei</li>
+    </ul>
+
+    <script>
+        // 1. Mudar o título para "Meus Esportes Favoritos"
+        document.getElementById("titulo").textContent = "Meus Esportes Favoritos";
+
+        // 2. Alterar a cor do título para azul
+        document.getElementById("titulo").style.color = "blue";
+
+        document.body.style.backgroundColor = "black";
+
+        // 3. Adicionar dois novos esportes à lista
+        let lista = document.getElementById("lista-esportes");
+
+        let novoEsporte1 = document.createElement("li");
+        novoEsporte1.textContent = "Natação";
+        lista.appendChild(novoEsporte1);
+
+        let novoEsporte2 = document.createElement("li");
+        novoEsporte2.textContent = "Tênis";
+        lista.appendChild(novoEsporte2);
+    </script>
+
+</body>
+</html>
